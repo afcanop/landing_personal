@@ -1,13 +1,59 @@
 "use client"
 
+import { useRef } from "react"
+import { flushSync } from "react-dom"
+import { getMotionReduced } from "@/hooks/useMotionPreference"
 import { useTheme } from "./ThemeProvider"
+
+type ViewTransitionDocument = Document & {
+  startViewTransition?: (callback: () => void) => { finished: Promise<void> }
+}
 
 export default function ThemeToggle() {
   const { mode, toggleMode } = useTheme()
+  const buttonRef = useRef<HTMLButtonElement>(null)
+
+  const handleToggle = () => {
+    const root = document.documentElement
+    const doc = document as ViewTransitionDocument
+    const reduced = getMotionReduced()
+
+    if (reduced || typeof doc.startViewTransition !== "function") {
+      if (!reduced) {
+        root.classList.add("theme-fade")
+        window.setTimeout(() => root.classList.remove("theme-fade"), 460)
+      }
+      toggleMode()
+      return
+    }
+
+    const rect = buttonRef.current?.getBoundingClientRect()
+    const x = rect ? rect.left + rect.width / 2 : window.innerWidth / 2
+    const y = rect ? rect.top + rect.height / 2 : window.innerHeight / 2
+    const radius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    )
+
+    root.style.setProperty("--theme-x", `${x}px`)
+    root.style.setProperty("--theme-y", `${y}px`)
+    root.style.setProperty("--theme-r", `${radius}px`)
+
+    const transition = doc.startViewTransition(() => {
+      flushSync(() => toggleMode())
+    })
+
+    transition.finished.finally(() => {
+      root.style.removeProperty("--theme-x")
+      root.style.removeProperty("--theme-y")
+      root.style.removeProperty("--theme-r")
+    })
+  }
 
   return (
     <button
-      onClick={toggleMode}
+      ref={buttonRef}
+      onClick={handleToggle}
       aria-label={mode === "dark" ? "Modo claro" : "Modo oscuro"}
       className="fixed bottom-8 left-8 z-40 w-10 h-10 rounded-full bg-bg-darker/80 backdrop-blur-xl border border-accent/10 flex items-center justify-center text-sm transition-all duration-300 hover:scale-110 shadow-lg"
     >

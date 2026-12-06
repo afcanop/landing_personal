@@ -8,7 +8,12 @@ export interface Experience {
 export interface SkillCategory {
   title: string
   skills: string[]
+  note?: string
 }
+
+export type ProjectStatusTone = "live" | "progress"
+
+export type ProjectPreview = "route" | "automation"
 
 export interface Project {
   category: string
@@ -17,6 +22,13 @@ export interface Project {
   metric: string
   tech: string[]
   link?: string
+  linkLabel?: string
+  featured?: boolean
+  status?: string
+  statusTone?: ProjectStatusTone
+  summary?: string[]
+  domain?: string
+  preview?: ProjectPreview
 }
 
 export interface Stat {

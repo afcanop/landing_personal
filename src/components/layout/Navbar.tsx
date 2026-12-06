@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
+import { getMotionReduced } from "@/hooks/useMotionPreference"
 
 const navLinks = [
   { href: "#about", label: "Sobre mí" },
@@ -18,7 +19,10 @@ export default function Navbar() {
   const [active, setActive] = useState("")
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 50)
+    const onScroll = () => {
+      setScrolled(window.scrollY > 50)
+      if (window.scrollY < 120) setActive("")
+    }
     window.addEventListener("scroll", onScroll, { passive: true })
     return () => window.removeEventListener("scroll", onScroll)
   }, [])
@@ -51,7 +55,8 @@ export default function Navbar() {
     setOpen(false)
     const target = document.querySelector(href)
     if (target) {
-      target.scrollIntoView({ behavior: "smooth" })
+      const reduced = getMotionReduced()
+      target.scrollIntoView({ behavior: reduced ? "auto" : "smooth" })
     }
   }
 

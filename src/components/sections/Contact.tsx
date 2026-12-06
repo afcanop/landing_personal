@@ -1,6 +1,6 @@
 "use client"
 
-import FadeIn from "@/components/ui/FadeIn"
+import Reveal from "@/components/ui/Reveal"
 
 const links = [
   {
@@ -36,32 +36,38 @@ const links = [
 export default function Contact() {
   return (
     <section id="contact" className="py-16 sm:py-24 px-6 sm:px-8 max-w-7xl mx-auto text-center">
-      <FadeIn>
+      <Reveal>
         <h2 className="text-3xl sm:text-5xl font-display font-extrabold mb-4 tracking-tighter text-text-primary">
           ¿Hablamos?
         </h2>
         <p className="text-lg text-text-secondary mb-8">Cuéntame tu proyecto.</p>
+      </Reveal>
+
+      <Reveal delay={100}>
         <a
           href="mailto:afcanop@gmail.com"
-          className="inline-block px-8 py-3.5 rounded-lg font-bold bg-accent text-bg-darker no-underline transition-colors hover:bg-accent/90 mb-10"
+          className="inline-block px-8 py-3.5 rounded-lg font-bold bg-accent text-bg-darker no-underline transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent/90 hover:shadow-lg hover:shadow-accent/25"
         >
           afcanop@gmail.com
         </a>
-        <div className="flex justify-center gap-4 flex-wrap">
+      </Reveal>
+
+      <Reveal delay={180}>
+        <div className="flex justify-center gap-4 flex-wrap mt-10">
           {links.slice(1).map((link) => (
             <a
               key={link.href}
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 px-4 py-2 border border-accent/20 rounded-lg text-sm text-text-secondary no-underline transition-colors hover:text-accent hover:border-accent/50"
+              className="flex items-center gap-2 px-4 py-2 border border-accent/20 rounded-lg text-sm text-text-secondary no-underline transition-all duration-300 hover:-translate-y-0.5 hover:text-accent hover:border-accent/50"
             >
               {link.icon}
               {link.label}
             </a>
           ))}
         </div>
-      </FadeIn>
+      </Reveal>
     </section>
   )
 }

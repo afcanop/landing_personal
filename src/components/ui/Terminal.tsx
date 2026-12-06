@@ -12,7 +12,7 @@ interface Step {
 const steps: Step[] = [
   { command: "identidad", output: "Andrés Felipe Cano Piedrahita" },
   { command: "rol", output: "Full Stack Developer & Engineer" },
-  { command: "stack --tecno", output: "Angular \u00b7 React \u00b7 Python \u00b7 Django \u00b7 PHP \u00b7 Laravel \u00b7 Symfony \u00b7 TypeScript \u00b7 JavaScript \u00b7 HTML \u00b7 CSS \u00b7 SQL" },
+  { command: "stack --tecno", output: "Angular \u00b7 React \u00b7 TypeScript \u00b7 Python \u00b7 Django \u00b7 FastAPI \u00b7 PHP \u00b7 Laravel \u00b7 Symfony \u00b7 Node.js \u00b7 PostgreSQL \u00b7 Docker" },
   { command: "experiencia", output: "8+ a\u00f1os \u00b7 Medell\u00edn, Colombia" },
 ]
 

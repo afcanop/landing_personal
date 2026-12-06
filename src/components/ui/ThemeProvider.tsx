@@ -30,11 +30,29 @@ export default function ThemeProvider({ children }: { children: ReactNode }) {
   const [mode, setMode] = useState<Mode>(getInitialMode)
 
   useEffect(() => {
-    document.documentElement.setAttribute("data-mode", mode)
-    localStorage.setItem("color-mode", mode)
+    const root = document.documentElement
+    root.setAttribute("data-mode", mode)
+    try {
+      localStorage.setItem("color-mode", mode)
+    } catch {
+      // Ignore storage failures (private mode, blocked storage, etc.)
+    }
   }, [mode])
 
-  const toggleMode = () => setMode((m) => (m === "dark" ? "light" : "dark"))
+  const toggleMode = () => {
+    // Read the DOM so rapid clicks stay in sync even before React re-renders.
+    const root = document.documentElement
+    const current: Mode = root.getAttribute("data-mode") === "light" ? "light" : "dark"
+    const next: Mode = current === "dark" ? "light" : "dark"
+
+    root.setAttribute("data-mode", next)
+    try {
+      localStorage.setItem("color-mode", next)
+    } catch {
+      // Ignore storage failures (private mode, blocked storage, etc.)
+    }
+    setMode(next)
+  }
 
   return (
     <ThemeContext.Provider value={{ mode, toggleMode }}>

@@ -3,6 +3,7 @@ import { Syne, Space_Mono, Inter } from "next/font/google"
 import Navbar from "@/components/layout/Navbar"
 import Footer from "@/components/layout/Footer"
 import JsonLd from "@/components/ui/JsonLd"
+import ScrollProgress from "@/components/ui/ScrollProgress"
 import ThemeProvider from "@/components/ui/ThemeProvider"
 import ThemeToggle from "@/components/ui/ThemeToggle"
 import "./globals.css"
@@ -27,7 +28,7 @@ const spaceMono = Space_Mono({
 })
 
 const siteUrl = "https://afcanop.vercel.app"
-const siteName = "Andrés Felipe Cano - Full Stack Developer"
+const siteName = "Andrés Felipe Cano Piedrahita - Full Stack Developer"
 
 export const metadata: Metadata = {
   title: siteName,
@@ -75,8 +76,12 @@ export default function RootLayout({
   return (
     <html lang="es" className={`${inter.variable} ${syne.variable} ${spaceMono.variable}`}>
       <body className="min-h-screen flex flex-col font-sans antialiased">
+        <noscript>
+          <style>{`.reveal{opacity:1 !important;transform:none !important}`}</style>
+        </noscript>
         <ThemeProvider>
           <JsonLd />
+          <ScrollProgress />
           <Navbar />
           <main className="flex-1">{children}</main>
           <Footer />
