@@ -180,6 +180,17 @@ export default function Projects() {
                 ))}
               </div>
 
+              {project.link && (
+                <a
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-5 inline-flex w-fit items-center gap-2 text-sm font-bold text-accent no-underline transition-colors hover:text-accent-secondary"
+                >
+                  {project.linkLabel ?? "Ver más"} ↗
+                </a>
+              )}
+
               <span
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-6 bottom-0 h-px origin-left scale-x-0 bg-gradient-to-r from-accent to-transparent transition-transform duration-500 ease-out group-hover:scale-x-100"

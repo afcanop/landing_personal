@@ -40,6 +40,16 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    category: "Open source",
+    title: "dompdf: Flexbox y CSS Grid",
+    description:
+      "Fork del motor PHP de HTML a PDF con soporte de Flexbox y CSS Grid (incluido subgrid), desarrollado con asistencia de IA (Claude Code).",
+    metric: "81 pruebas",
+    tech: ["PHP", "CSS Grid", "Flexbox", "PHPUnit", "Docker"],
+    link: "https://github.com/afcanop/dompdf",
+    linkLabel: "Ver repositorio",
+  },
+  {
     category: "Modernización",
     title: "Optimización Angular",
     description: "Actualización de plataforma web empresarial.",
